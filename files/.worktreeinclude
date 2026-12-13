@@ -1,0 +1,5 @@
+# Gitignored files that Claude Code copies into every new worktree (same syntax as .gitignore).
+# Keep this to small files. Don't list node_modules or virtualenvs: install dependencies in each worktree instead.
+.env
+.env.local
+.env.*.local

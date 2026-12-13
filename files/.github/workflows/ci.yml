@@ -1,0 +1,27 @@
+# Runs the same checks agents run locally. Make the `checks` job a required status check on your
+# default branch (scripts/protect-main.sh does that), so nothing merges on red, whoever wrote it.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main] # rename if your default branch differs
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+
+      # TODO: set up your toolchain and install dependencies here. Examples:
+      #   Node (pnpm): pnpm/action-setup, then actions/setup-node with cache: pnpm, then `pnpm install --frozen-lockfile`
+      #   Python (uv): astral-sh/setup-uv, then `uv sync`, and add `.venv/bin` to PATH
+      #   Go / Rust:   actions/setup-go or dtolnay/rust-toolchain
+
+      - name: Full checks
+        run: bash scripts/agent-check.sh full
